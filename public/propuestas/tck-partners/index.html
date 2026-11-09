@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>TCK Partners Lead Agent</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123434'/%3E%3Crect x='7' y='18' width='4' height='7' fill='%23CE9A45' fill-opacity='.55'/%3E%3Crect x='14' y='13' width='4' height='12' fill='%23CE9A45' fill-opacity='.8'/%3E%3Crect x='21' y='7' width='4' height='18' fill='%23CE9A45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an agent console for Oráculo Analytics — a live run on top, then the proposal as the agent's briefing, one column, wide cards that stack on phones. Committed dark look in Oráculo's teal. */
+:root{
+  --bg:#0F2B2B;          /* teal night */
+  --surface:#153837;     /* console panel */
+  --surface-2:#1B4342;   /* raised row */
+  --line:#2A5552;        /* hairlines */
+  --fg:#F6F1E6;          /* parchment */
+  --fg-soft:#B9C9C3;     /* teal-pale, dimmed */
+  --fg-faint:#86A09A;
+  --gold:#CE9A45;        /* brand gold: the agent's voice */
+  --clay:#D0683F;        /* brand clay, lifted for dark ground */
+  --teal-pale:#DCE8E4;
+  --good:#7FC6A4;
+  --warn:#E3B45C;
+  --display:"Newsreader","Iowan Old Style",Palatino,Georgia,serif;
+  --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-left,0px))}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.brand b{color:var(--gold)}
+.status{font-family:var(--mono);font-size:12px;color:var(--fg-soft);display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(127,198,164,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(127,198,164,0)}100%{box-shadow:0 0 0 0 rgba(127,198,164,0)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+
+/* hero */
+.hero{padding:44px 0 20px;display:grid;gap:18px}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);font-weight:600}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0;text-wrap:balance}
+h1 em{color:var(--gold);font-style:italic}
+.greet{font-family:var(--mono);font-size:14px;color:var(--teal-pale);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-width:720px}
+.greet .who{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 13px var(--body);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;cursor:pointer}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.chip.primary{background:var(--gold);border-color:var(--gold);color:#1A1712;font-weight:600}
+.chip.primary:hover{color:#1A1712;filter:brightness(1.07)}
+
+section{padding:40px 0 8px;scroll-margin-top:64px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,4vw,34px);line-height:1.15;margin:6px 0 10px;text-wrap:balance}
+.lead{font-size:16.5px;color:var(--fg);max-width:65ch;margin:0 0 16px}
+p{max-width:65ch}
+.soft{color:var(--fg-soft)}
+.note{font-size:12.5px;color:var(--fg-faint)}
+
+/* console */
+.console{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.console-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.console-head .t{font-family:var(--mono);font-size:12.5px;color:var(--fg-soft)}
+.badge{font:600 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 55%,transparent);border-radius:4px;padding:2px 7px}
+.console-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0}
+@media (max-width:760px){.console-body{grid-template-columns:minmax(0,1fr)}}
+.log{font-family:var(--mono);font-size:12.5px;line-height:1.7;padding:16px;border-right:1px solid var(--line);min-height:360px}
+@media (max-width:760px){.log{border-right:0;border-bottom:1px solid var(--line);min-height:0}}
+.log .l{display:grid;grid-template-columns:44px 1fr;gap:8px}
+.log .ts{color:var(--fg-faint);font-variant-numeric:tabular-nums}
+.log .ok{color:var(--good)} .log .g{color:var(--gold)} .log .c{color:var(--clay)}
+.panel{padding:16px;display:grid;gap:14px;align-content:start;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:420px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kpi .n{font-family:var(--mono);font-size:20px;font-variant-numeric:tabular-nums}
+.kpi .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-faint)}
+.prog{height:6px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{font:600 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-faint);text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.pill{font:600 10.5px var(--body);border-radius:999px;padding:2px 8px;letter-spacing:.04em}
+.p-sent{background:color-mix(in srgb,var(--teal-pale) 14%,transparent);color:var(--teal-pale)}
+.p-queued{background:transparent;color:var(--fg-faint);border:1px dashed var(--line)}
+.p-reply{background:color-mix(in srgb,var(--good) 22%,transparent);color:var(--good)}
+.p-skip{background:color-mix(in srgb,var(--clay) 20%,transparent);color:var(--clay)}
+.email{background:var(--fg);color:#211E19;border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.55}
+.email .meta{font-family:var(--mono);font-size:11.5px;color:#6E665A;border-bottom:1px solid #E1D8C6;padding-bottom:8px;margin-bottom:8px;display:grid;gap:2px}
+.email .foot{font-size:11px;color:#6E665A;border-top:1px solid #E1D8C6;margin-top:10px;padding-top:8px}
+.summary{border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.summary h4{margin:0 0 6px;font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.summary ul{margin:0;padding-left:18px;font-size:13.5px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.btn{font:600 13px var(--body);border-radius:8px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface-2);color:var(--fg)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1A1712}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* steps */
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;counter-reset:f}
+@media (max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.flow{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;counter-increment:f;min-width:0}
+.step::before{content:counter(f);font-family:var(--mono);font-size:11px;color:var(--gold)}
+.step b{display:block;font-family:var(--display);font-weight:500;font-size:18px;margin:2px 0 4px}
+.step span{font-size:12.5px;color:var(--fg-soft);line-height:1.45;display:block}
+
+/* risks */
+.risks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.risks{grid-template-columns:minmax(0,1fr)}}
+.risk{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.risk .r{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);font-weight:600}
+.risk .a{font-size:14px;margin-top:4px}
+.risk a{font-size:12px}
+.ask{margin-top:12px;border:1px solid color-mix(in srgb,var(--clay) 60%,transparent);border-radius:10px;padding:12px 16px;background:color-mix(in srgb,var(--clay) 10%,transparent)}
+
+/* timeline */
+.tl{display:grid;gap:0;position:relative}
+.ph{display:grid;grid-template-columns:96px 22px minmax(0,1fr);gap:12px;align-items:start}
+.ph .w{font-family:var(--mono);font-size:12px;color:var(--fg-faint);padding-top:14px;text-align:right}
+.ph .rail{position:relative;align-self:stretch}
+.ph .rail::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:1px;background:var(--line)}
+.ph .rail i{position:absolute;left:4px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--teal-pale)}
+.ph .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0}
+.ph .card b{font-family:var(--display);font-weight:500;font-size:18px}
+.ph .card span{display:block;font-size:13px;color:var(--fg-soft)}
+.ph.final .rail i{background:var(--gold);border-color:var(--gold)}
+.ph.final .card{border-color:var(--gold)}
+.gate{display:grid;grid-template-columns:96px 22px minmax(0,1fr);gap:12px;align-items:center}
+.gate .rail{position:relative;height:30px}
+.gate .rail::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:1px;background:var(--line)}
+.gate .rail i{position:absolute;left:5px;top:9px;width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
+.gate .g{font-size:12.5px;color:var(--gold);font-weight:600}
+@media (max-width:480px){.ph,.gate{grid-template-columns:64px 22px minmax(0,1fr)}}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+@media (max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:12.5px;color:var(--fg-soft)}
+.field .row{display:flex;align-items:center;gap:10px}
+input[type=range]{flex:1;accent-color:var(--gold)}
+.field output{font-family:var(--mono);font-size:15px;min-width:76px;text-align:right;font-variant-numeric:tabular-nums}
+.result{font-family:var(--display);font-size:24px;line-height:1.2}
+.result b{color:var(--gold);font-weight:500}
+svg text{font-family:var(--mono)}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.prices{grid-template-columns:minmax(0,1fr)}}
+.price{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.price.main{border:2px solid var(--gold)}
+.price .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-faint)}
+.price .was{font-family:var(--mono);font-size:13px;color:var(--fg-faint);text-decoration:line-through;margin-top:10px}
+.price .now{font-family:var(--display);font-size:46px;line-height:1}
+.price .now small{font-family:var(--body);font-size:14px;color:var(--fg-soft)}
+.tag{display:inline-block;font:700 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--clay);color:var(--fg);border-radius:4px;padding:3px 8px;margin:10px 0}
+.price p{font-size:13.5px;color:var(--fg-soft);margin:0}
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (max-width:520px){.pays{grid-template-columns:minmax(0,1fr)}}
+.pay{border-top:3px solid var(--gold);background:var(--surface);border-radius:0 0 8px 8px;padding:10px 12px}
+.pay .a{font-family:var(--mono);font-size:20px}
+.pay .w{font-size:12.5px;color:var(--fg-soft)}
+.costs td,.costs th{white-space:normal}
+
+/* checklist */
+.need{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.need label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:14px;cursor:pointer}
+.need input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;margin-top:3px}
+.need textarea{width:100%;min-height:80px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;font:14px var(--body);resize:vertical}
+.reply{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.reply a.btn{text-decoration:none;display:inline-block}
+.num{font-family:var(--mono);font-size:13px;color:var(--fg-soft)}
+
+.sources{font-size:12px;color:var(--fg-faint);columns:2;column-gap:28px;padding-left:16px}
+@media (max-width:600px){.sources{columns:1}}
+.sources a{color:var(--fg-soft)}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;font-size:12.5px;color:var(--fg-faint);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <div class="brand">Oráculo <b>Analytics</b></div>
+    <div class="status"><span class="dot" aria-hidden="true"></span>Lead agent · TCK Partners · proposal Nov 9, 2026</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Prepared for Tim Welch · TCK Partners</div>
+  <h1>Your next merchants, found and written to <em>every weekday</em>.</h1>
+  <div class="greet"><span class="who">agent ›</span> Hi Tim. I'm the lead agent Oráculo Analytics will build for TCK Partners. I run on your own computer, find businesses that match your ideal client, write to each one personally, and hand you a daily list of conversations to have. Below is a sample of a working day, then everything you need to decide.</div>
+  <nav class="chips" aria-label="Sections">
+    <a class="chip primary" href="#demo">Watch a sample day</a>
+    <a class="chip" href="#protect">How I protect your business</a>
+    <a class="chip" href="#timeline">Timeline</a>
+    <a class="chip" href="#payback">Payback calculator</a>
+    <a class="chip" href="#price">Investment</a>
+    <a class="chip" href="#need">What I need from you</a>
+  </nav>
+</header>
+
+<section id="demo" aria-labelledby="demo-h">
+  <div class="eyebrow">Sample day</div>
+  <h2 id="demo-h">One weekday of work, start to finish</h2>
+  <p class="soft">A simulation with invented sample businesses, to show how the agent behaves. Real lists come from your Apollo account, and real results depend on your offer and market.</p>
+  <div class="console">
+    <div class="console-head">
+      <div class="t" id="clock">tck-lead-agent · Tue 08:00</div>
+      <span class="badge">Sample data</span>
+    </div>
+    <div class="console-body">
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="panel">
+        <div class="kpis">
+          <div class="kpi"><div class="n" id="k-found">0</div><div class="k">Matched</div></div>
+          <div class="kpi"><div class="n" id="k-skip">0</div><div class="k">Skipped</div></div>
+          <div class="kpi"><div class="n" id="k-sent">0</div><div class="k">Sent</div></div>
+          <div class="kpi"><div class="n" id="k-reply">0</div><div class="k">Replies</div></div>
+        </div>
+        <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Business (sample)</th><th>Industry</th><th>Status</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="email" id="email">
+          <div class="meta"><span>From: Tim Welch &lt;tim@your-outreach-domain.com&gt;</span><span>To: owner@bluemesanutrition.example</span><span>Subject: Payments for Blue Mesa's subscription orders</span></div>
+          Hi Dana,<br><br>
+          I saw Blue Mesa sells supplements on a monthly subscription. Recurring orders in that category often get flagged by mainstream processors, which can mean held funds or a closed account.<br><br>
+          TCK Partners sets up merchant accounts built for high-risk categories like yours, so your subscriptions keep running. Would a short call next week be useful?<br><br>
+          Tim Welch · TCK Partners
+          <div class="foot">This is a business inquiry from TCK Partners · [your postal address] · Reply "unsubscribe" and you won't hear from us again.</div>
+        </div>
+        <div class="summary" id="summary" hidden>
+          <h4>Your daily summary · 5:00 pm</h4>
+          <ul>
+            <li><b>1 reply to answer:</b> Harbor Line Travel asked about rates. Sequence stopped.</li>
+            <li><b>3 people to message on LinkedIn</b>, each with a suggested note. You send them.</li>
+            <li>22 sent, 3 skipped, 0 bounces. Mailboxes healthy.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn gold" id="run" type="button">Replay the day</button>
+      <button class="btn" id="skip" type="button">Skip to the end</button>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="flow-h">
+  <div class="eyebrow">How it works</div>
+  <h2 id="flow-h">Seven steps, every weekday</h2>
+  <p class="lead">Around 20 to 25 personal emails a day adds up to your 100+ per week. It runs on n8n, installed on your computer, so your lead data stays with you.</p>
+  <div class="flow">
+    <div class="step"><b>Find</b><span>Pulls businesses from Apollo that match your industries, $20k+ per month and 1+ year in business.</span></div>
+    <div class="step"><b>Check</b><span>Skips anyone already in your sheet, anyone who opted out, and unverified emails.</span></div>
+    <div class="step"><b>Write</b><span>AI writes a short first email from each business's industry and website, in your voice.</span></div>
+    <div class="step"><b>Send</b><span>One at a time, spaced through the day, from a separate sending domain.</span></div>
+    <div class="step"><b>Track</b><span>Every prospect lands in your spreadsheet with its status.</span></div>
+    <div class="step"><b>Follow up</b><span>Up to two short follow-ups. A reply stops the sequence and alerts you.</span></div>
+    <div class="step"><b>Summarize</b><span>One daily message: replies to answer and LinkedIn notes for you to send.</span></div>
+  </div>
+  <p class="note" style="margin-top:10px">During the first weeks you approve each batch before it goes out. Once you're happy with the tone, the agent runs on its own.</p>
+</section>
+
+<section id="protect" aria-labelledby="protect-h">
+  <div class="eyebrow">Safety</div>
+  <h2 id="protect-h">If anything goes wrong, it hits a spare domain, never TCK Partners</h2>
+  <p class="lead">No tool can promise cold outreach is risk-free, so the risk is contained by design.</p>
+  <div class="risks">
+    <div class="risk"><div class="r">Your main email</div><div class="a">Protonmail never sends a cold email; its terms ban bulk and unsolicited email. You keep it for clients and don't need to switch to Google. <a href="https://proton.me/legal/terms" target="_blank" rel="noopener">Proton terms</a></div></div>
+    <div class="risk"><div class="r">Your main domain</div><div class="a">Outreach goes from a separate domain with its own mailboxes. If it's ever flagged, we replace it and tckpartners.com is untouched.</div></div>
+    <div class="risk"><div class="r">New mailboxes</div><div class="a">One personal email per message, 10 to 30 a day per new mailbox, ramping up slowly. Two mailboxes cover your volume with margin. <a href="https://mailreach.co/blog/google-workspace-email-sending-limits" target="_blank" rel="noopener">MailReach</a></div></div>
+    <div class="risk"><div class="r">Gmail's sender rules</div><div class="a">SPF, DKIM and DMARC on day one, spam complaints under the 0.1% target, far below the 5,000-a-day bulk threshold. <a href="https://www.mailreach.co/blog/gmail-sender-guidelines" target="_blank" rel="noopener">Gmail guidelines</a></div></div>
+    <div class="risk"><div class="r">US email law</div><div class="a">Every email follows CAN-SPAM, which covers business email too: honest sender and subject, your postal address, a clear opt-out honored right away. <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" target="_blank" rel="noopener">FTC guide</a></div></div>
+    <div class="risk"><div class="r">Your LinkedIn account</div><div class="a">LinkedIn bans automated messages, so the agent only prepares the list and a suggested note. You send them yourself. <a href="https://linkedinpreview.com/blog/linkedin-automation-guide-2026" target="_blank" rel="noopener">Guide</a></div></div>
+    <div class="risk"><div class="r">Apollo's rules and credits</div><div class="a">You create your API key and paste it in yourself; we never receive or store it. Phones (8 credits each) are revealed only for people who reply. <a href="https://www.apollo.io/terms/api" target="_blank" rel="noopener">Apollo API terms</a></div></div>
+    <div class="risk"><div class="r">Your data</div><div class="a">n8n runs on your machine under a license that allows this setup. The AI service, Anthropic, is barred by its terms from training on your data. <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">Anthropic terms</a></div></div>
+  </div>
+  <div class="ask"><b>One question for you:</b> does your processor or ISO need to approve marketing emails before they go out? If so, we send them the templates before launch.</div>
+</section>
+
+<section id="timeline" aria-labelledby="tl-h">
+  <div class="eyebrow">Timeline</div>
+  <h2 id="tl-h">Live at 100+ prospects a week by week 6</h2>
+  <p class="lead">The pace is set by the new mailboxes, which build reputation before full volume. We move past each gate only when its condition is met.</p>
+  <div class="tl">
+    <div class="ph"><div class="w">Week 1</div><div class="rail"><i></i></div><div class="card"><b>Setup</b><span>Sending domain, two mailboxes, email authentication. Warm-up starts; n8n installed on your computer.</span></div></div>
+    <div class="ph"><div class="w">Weeks 1–2</div><div class="rail"><i></i></div><div class="card"><b>Build</b><span>Apollo connection, filters, AI-written emails, tracking sheet, daily summary, file organization.</span></div></div>
+    <div class="ph"><div class="w">Week 3</div><div class="rail"><i></i></div><div class="card"><b>Test batch</b><span>10 to 20 prospects; you approve every email. We tune tone, filters and timing.</span></div></div>
+    <div class="gate"><div></div><div class="rail"><i></i></div><div class="g">Gate: you approve the tone</div></div>
+    <div class="ph"><div class="w">Weeks 3–6</div><div class="rail"><i></i></div><div class="card"><b>Ramp up</b><span>Daily volume rises with mailbox reputation, up to 100+ prospects a week.</span></div></div>
+    <div class="gate"><div></div><div class="rail"><i></i></div><div class="g">Gate: bounces under 3%, no spam complaints</div></div>
+    <div class="ph final"><div class="w">Week 6</div><div class="rail"><i></i></div><div class="card"><b>Handoff</b><span>Simple guide and a recorded training session. Monthly care plan begins.</span></div></div>
+  </div>
+  <p class="note">Also included: your OnlyOffice spreadsheets backed up, organized into folders, and searchable with Recoll, a free Linux search tool. Nothing is deleted.</p>
+</section>
+
+<section id="payback" aria-labelledby="pb-h">
+  <div class="eyebrow">Payback calculator</div>
+  <h2 id="pb-h">How fast it pays for itself, with your numbers</h2>
+  <p class="soft">Move the sliders to your own figures. The starting values are only examples, not a forecast.</p>
+  <div class="calc">
+    <div>
+      <div class="field"><label for="res">Average monthly residual per merchant</label><div class="row"><input id="res" type="range" min="50" max="1000" step="25" value="200"><output id="res-o" for="res">$200</output></div></div>
+      <div class="field"><label for="mer">New merchants closed per month from outreach</label><div class="row"><input id="mer" type="range" min="0.5" max="5" step="0.5" value="1"><output id="mer-o" for="mer">1</output></div></div>
+      <div class="result" id="pb-result"></div>
+      <p class="note">Counts the $2,500 project, the $400 care plan from month 2, and about $15 a month in domain and mailboxes. Each merchant keeps paying its residual every month.</p>
+    </div>
+    <div style="min-width:0"><svg id="chart" viewBox="0 0 520 260" width="100%" role="img" aria-label="Cumulative residuals versus cumulative cost over 12 months"></svg></div>
+  </div>
+</section>
+
+<section id="price" aria-labelledby="pr-h">
+  <div class="eyebrow">Investment</div>
+  <h2 id="pr-h">Preferred-client rate, valid for projects confirmed by December 9, 2026</h2>
+  <div class="prices">
+    <div class="price main"><div class="k">Setup and build · one time</div><div class="was">Standard $5,000</div><div class="now">$2,500 <small>USD</small></div><div class="tag">Preferred-client rate</div><p>Sending domain and mailboxes, n8n install, the lead agent, email templates, test batch, file organization, simple guide and training.</p></div>
+    <div class="price"><div class="k">Monthly care plan</div><div class="was">Standard $800 / month</div><div class="now">$400 <small>USD / month</small></div><div class="tag">First month included</div><p>Watching deliverability, replacing a flagged domain, new industries and templates, fixes and updates, a monthly results report; up to 6 hours of changes a month.</p></div>
+  </div>
+  <div class="pays">
+    <div class="pay"><div class="a">$1,000</div><div class="w">to start</div></div>
+    <div class="pay"><div class="a">$750</div><div class="w">when you approve the test batch</div></div>
+    <div class="pay"><div class="a">$750</div><div class="w">when the agent is live</div></div>
+  </div>
+  <h3 style="font-family:var(--display);font-weight:400;font-size:22px;margin:28px 0 8px">Running costs, in your name and on your card</h3>
+  <div class="tbl-wrap costs">
+    <table>
+      <thead><tr><th>Item</th><th>Cost</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>n8n</td><td>Free</td><td>Self-hosted on your computer</td></tr>
+        <tr><td>Apollo</td><td>Your current plan</td><td>Credits for revealing emails; phones only for replies</td></tr>
+        <tr><td>Sending domain</td><td>About $11 / year</td><td>One domain to start</td></tr>
+        <tr><td>Sending mailboxes</td><td>About $7 / mailbox / month</td><td>Two mailboxes, about $14 a month</td></tr>
+        <tr><td>AI usage</td><td>Pay per use</td><td>Measured in the test batch, before we scale</td></tr>
+        <tr><td>LinkedIn Sales Navigator</td><td>Optional</td><td>Only if you subscribe</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="need" aria-labelledby="nd-h">
+  <div class="eyebrow">Next step</div>
+  <h2 id="nd-h">What I need from you</h2>
+  <p class="soft">Tick what you can share now and add notes. The button opens WhatsApp with your answers ready to send.</p>
+  <div class="need">
+    <label><input type="checkbox" id="n1" value="Apollo plan and API access"><span><b>Apollo:</b> your plan name, and whether Settings → Integrations → API lets you create a key (you paste it in yourself)</span></label>
+    <label><input type="checkbox" id="n2" value="Priority industries"><span><b>Priority industries:</b> the 2 or 3 to start with</span></label>
+    <label><input type="checkbox" id="n3" value="Pitch"><span><b>Your pitch:</b> what you offer, why merchants choose you, claims you can't make</span></label>
+    <label><input type="checkbox" id="n4" value="Postal address"><span><b>Postal address</b> for the email footer (a PO box works)</span></label>
+    <label><input type="checkbox" id="n5" value="Sending domain approval"><span><b>Sending domain:</b> approve the name we propose</span></label>
+    <label><input type="checkbox" id="n6" value="Processor or ISO approval"><span><b>Processor or ISO:</b> whether they must approve marketing emails</span></label>
+    <label><input type="checkbox" id="n7" value="Remote session"><span><b>Remote session:</b> a 2-hour slot for the install</span></label>
+    <textarea id="notes" aria-label="Notes for Eleazar" placeholder="Notes, questions, or your answers…"></textarea>
+    <div class="reply">
+      <a class="btn gold" id="wa" href="https://wa.me/5213320267301" target="_blank" rel="noopener">Send my answers on WhatsApp</a>
+      <span class="num">or message +52 1 33 2026 7301</span>
+      <button class="btn" id="copy" type="button">Copy my answers</button>
+      <span class="note" id="copied" aria-live="polite"></span>
+    </div>
+  </div>
+  <p class="soft" style="margin-top:14px">After that: you approve this proposal and make the first payment, and we register the sending domain the same week so the warm-up starts right away.</p>
+</section>
+
+<section aria-labelledby="src-h">
+  <div class="eyebrow" id="src-h">Sources</div>
+  <ul class="sources">
+    <li><a href="https://proton.me/legal/terms" target="_blank" rel="noopener">Proton Mail terms of service</a></li>
+    <li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" target="_blank" rel="noopener">FTC: CAN-SPAM Act compliance guide</a></li>
+    <li><a href="https://mailreach.co/blog/google-workspace-email-sending-limits" target="_blank" rel="noopener">MailReach: Google Workspace sending limits</a></li>
+    <li><a href="https://www.mailreach.co/blog/gmail-sender-guidelines" target="_blank" rel="noopener">MailReach: Gmail sender guidelines</a></li>
+    <li><a href="https://www.apollo.io/terms/api" target="_blank" rel="noopener">Apollo API terms of service</a></li>
+    <li><a href="https://www.activepieces.com/blog/apollo-api-docs-rate-limits-and-credits-2026-guide" target="_blank" rel="noopener">Activepieces: Apollo API credits</a></li>
+    <li><a href="https://linkedinpreview.com/blog/linkedin-automation-guide-2026" target="_blank" rel="noopener">LinkedIn automation: what is safe</a></li>
+    <li><a href="https://docs.n8n.io/n8n-community-license/community-license/license-faq" target="_blank" rel="noopener">n8n license FAQ</a></li>
+    <li><a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">Anthropic commercial terms</a></li>
+    <li><a href="https://www.recoll.org/pages/features.html" target="_blank" rel="noopener">Recoll features</a></li>
+    <li><a href="https://mailflowauthority.com/cold-email/outbound-email-infrastructure-cost" target="_blank" rel="noopener">Mailflow Authority: infrastructure cost</a></li>
+  </ul>
+</section>
+
+<footer><span>Eleazar Soto · Oráculo Analytics</span><span>oraculoanalytics.com · WhatsApp +52 1 33 2026 7301</span></footer>
+</div>
+
+<script>
+(function(){
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sample = [
+    ['Blue Mesa Nutrition','Supplements'],['Harbor Line Travel','Travel'],['Cedar Peak Botanicals','CBD'],
+    ['Northgate Air & Heat','HVAC'],['Lumen Peptide Labs','Peptides'],['Redwood Ridge Outfitters','Tactical'],
+    ['Silverline Movers','Logistics'],['Clearpath Credit Co.','Credit repair'],['Brightwell Nootropics','Nootropics'],
+    ['Sunward Getaways','Travel'],['Ironleaf Hemp Supply','Hemp'],['Copperfield Jewelers','Custom jewelry']
+  ];
+  const skipIdx = [3, 8];       // already in sheet / opted out
+  const replyIdx = 1;           // Harbor Line Travel
+  const els = id => document.getElementById(id);
+  const log = els('log'), rows = els('rows'), prog = els('prog'), clock = els('clock'), summary = els('summary'), email = els('email');
+  const kF = els('k-found'), kS = els('k-skip'), kT = els('k-sent'), kR = els('k-reply');
+  const script = [
+    ['08:00','g','Starting today\'s run. Industries: supplements, travel, CBD, HVAC + 8 more.'],
+    ['08:01','','Searching Apollo · US · $20k+/mo · 1+ year in business'],
+    ['08:02','ok','25 businesses matched.', s=>{s.found=25}],
+    ['08:03','','Checking your sheet and opt-out list…'],
+    ['08:03','c','Skipped 2 already in your sheet, 1 opted out.', s=>{s.skip=3}],
+    ['08:05','g','Writing 22 personal first emails from each website.'],
+    ['08:14','ok','Drafts ready. Sample: Blue Mesa Nutrition →', s=>{s.email=true}],
+    ['08:15','','Sending from outreach mailbox A · one every ~20 min'],
+    ['11:40','ok','11 sent. Bounces: 0.', s=>{s.sent=11}],
+    ['13:02','g','Reply from Harbor Line Travel. Sequence stopped, you\'re alerted.', s=>{s.reply=1}],
+    ['15:55','ok','22 sent. Follow-ups scheduled for day 3 and day 7.', s=>{s.sent=22}],
+    ['16:30','','Preparing 3 LinkedIn notes for you to send.'],
+    ['17:00','g','Daily summary delivered.', s=>{s.summary=true}]
+  ];
+  let timers = [];
+  function render(state){
+    kF.textContent = state.found; kS.textContent = state.skip; kT.textContent = state.sent; kR.textContent = state.reply;
+    prog.style.width = Math.round(state.sent/22*100) + '%';
+    email.hidden = !state.email; summary.hidden = !state.summary;
+    let sentShown = 0;
+    rows.innerHTML = sample.map((r,i)=>{
+      let st;
+      if (state.skip && skipIdx.includes(i)) st = '<span class="pill p-skip">Skipped</span>';
+      else if (state.reply && i===replyIdx) st = '<span class="pill p-reply">Replied</span>';
+      else { sentShown++; st = (sentShown <= Math.round(state.sent/22*10)) ? '<span class="pill p-sent">Sent</span>' : '<span class="pill p-queued">Queued</span>'; }
+      return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${st}</td></tr>`;
+    }).join('');
+  }
+  function line(l){
+    const d = document.createElement('div'); d.className = 'l';
+    d.innerHTML = `<span class="ts">${l[0]}</span><span class="${l[1]}">${l[2]}</span>`;
+    log.appendChild(d);
+    clock.textContent = 'tck-lead-agent · Tue ' + l[0];
+  }
+  function finish(){
+    timers.forEach(clearTimeout); timers = [];
+    log.innerHTML = ''; const s = {found:0,skip:0,sent:0,reply:0,email:false,summary:false};
+    script.forEach(l=>{ line(l); if(l[3]) l[3](s); });
+    render(s); els('run').disabled = false;
+  }
+  function run(){
+    if (reduce) { finish(); return; }
+    timers.forEach(clearTimeout); timers = [];
+    log.innerHTML = ''; const s = {found:0,skip:0,sent:0,reply:0,email:false,summary:false};
+    render(s); els('run').disabled = true;
+    script.forEach((l,i)=>{
+      timers.push(setTimeout(()=>{
+        line(l);
+        if (l[3]) { l[3](s); }
+        if (i===8) { s.sent = 11; }
+        render(s);
+        if (i===script.length-1) els('run').disabled = false;
+      }, 650*i + 300));
+    });
+  }
+  els('run').addEventListener('click', run);
+  els('skip').addEventListener('click', finish);
+  finish(); // complete at rest
+
+  // Payback calculator
+  const res = els('res'), mer = els('mer');
+  const svg = els('chart');
+  function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function calc(){
+    const r = +res.value, m = +mer.value;
+    els('res-o').textContent = money(r);
+    els('mer-o').textContent = (m % 1 ? m.toFixed(1) : m);
+    const months = 12; const rev = [], cost = []; let cr = 0, cc = 2500, pay = null;
+    for (let k=1;k<=months;k++){
+      cr += r * m * k;                  // merchants closed so far each pay this month
+      cc += (k>=2 ? 400 : 0) + 15;
+      rev.push(cr); cost.push(cc);
+      if (pay===null && cr >= cc) pay = k;
+    }
+    els('pb-result').innerHTML = pay ? `Pays for itself in <b>month ${pay}</b>.<br><span class="soft" style="font-size:16px">By month 12: ${money(rev[11])} in residuals vs ${money(cost[11])} invested.</span>`
+                                     : `Not paid back within 12 months at these numbers.<br><span class="soft" style="font-size:16px">By month 12: ${money(rev[11])} in residuals vs ${money(cost[11])} invested.</span>`;
+    // chart
+    const W=520,H=260,L=56,R=14,T=14,B=34;
+    const max = Math.max(rev[11], cost[11]);
+    const step = niceStep(max/4); const top = Math.ceil(max/step)*step;
+    const x = k => L + (k-1)*(W-L-R)/(months-1);
+    const y = v => T + (H-T-B)*(1 - v/top);
+    let g = '';
+    for (let v=0; v<=top+1; v+=step){
+      g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/>`;
+      g += `<text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="var(--fg-faint)">${v>=1000?('$'+(v/1000)+'k'):('$'+v)}</text>`;
+    }
+    [1,3,6,9,12].forEach(k=>{ g += `<text x="${x(k)}" y="${H-12}" text-anchor="middle" font-size="10.5" fill="var(--fg-faint)">M${k}</text>`; });
+    const path = arr => arr.map((v,i)=>(i?'L':'M')+x(i+1).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+    const area = path(rev) + ` L${x(12)} ${y(0)} L${x(1)} ${y(0)} Z`;
+    g += `<path d="${area}" fill="var(--gold)" fill-opacity="0.10"/>`;
+    g += `<path d="${path(cost)}" fill="none" stroke="var(--clay)" stroke-width="2" stroke-dasharray="5 4"/>`;
+    g += `<path d="${path(rev)}" fill="none" stroke="var(--gold)" stroke-width="2.5"/>`;
+    if (pay){ g += `<circle cx="${x(pay)}" cy="${y(rev[pay-1])}" r="5" fill="var(--gold)" stroke="var(--bg)" stroke-width="2"/>`; }
+    g += `<text x="${x(12)-4}" y="${Math.min(y(rev[11])-8, H-B-6)}" text-anchor="end" font-size="11" fill="var(--gold)">Residuals</text>`;
+    g += `<text x="${x(12)-4}" y="${y(cost[11])+16}" text-anchor="end" font-size="11" fill="var(--clay)">Investment</text>`;
+    svg.innerHTML = g;
+  }
+  function niceStep(raw){ const p = Math.pow(10, Math.floor(Math.log10(raw||1))); const n = raw/p; return (n<=1?1:n<=2?2:n<=5?5:10)*p; }
+  res.addEventListener('input', calc); mer.addEventListener('input', calc); calc();
+
+  // Answers → WhatsApp
+  const ids = ['n1','n2','n3','n4','n5','n6','n7'];
+  function answers(){
+    const done = ids.filter(i=>els(i).checked).map(i=>'✓ ' + els(i).value);
+    const notes = els('notes').value.trim();
+    let t = 'Hi Eleazar, about the lead agent proposal:\n';
+    t += done.length ? done.join('\n') + '\n' : '';
+    if (notes) t += '\n' + notes;
+    return t.trim();
+  }
+  function updateWa(){ els('wa').href = 'https://wa.me/5213320267301?text=' + encodeURIComponent(answers()); }
+  ids.forEach(i=>els(i).addEventListener('change', updateWa)); els('notes').addEventListener('input', updateWa); updateWa();
+  els('copy').addEventListener('click', ()=>{
+    const t = answers();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(()=>{ els('copied').textContent = 'Copied. Paste it into WhatsApp or email.'; })
+        .catch(()=>{ els('notes').focus(); els('notes').select(); els('copied').textContent = 'Copy blocked here. Select your notes and copy them manually.'; });
+    } else { els('notes').focus(); els('notes').select(); els('copied').textContent = 'Select your notes and copy them manually.'; }
+  });
+})();
+</script>
+
+</body>
+</html>
