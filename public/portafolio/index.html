@@ -51,6 +51,13 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
 .honest{margin-top:28px;font-size:13px;color:var(--mist);border-left:2px solid var(--gold);padding:6px 0 6px 14px;max-width:720px}
 
+
+/* portafolio primero: encabezado compacto */
+.hero-mini{padding:28px 0 18px}
+.hero-mini h1{font-size:clamp(26px,3.6vw,40px);margin:0;max-width:none}
+.hero-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.hero-mini .cta .btn{padding:10px 18px}
+.filters{top:64px}
 /* filters */
 .filters{position:sticky;top:64px;z-index:40;background:rgba(10,29,29,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .filters .wrap{padding-top:12px;padding-bottom:12px;display:flex;flex-direction:column;gap:10px}
@@ -154,23 +161,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </nav>
 
-<header id="inicio" class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Portafolio · Marketing digital local</span>
-    <h1>Contenido que <span class="it">vende</span> para cada negocio, con su propia identidad.</h1>
-    <p class="lead">Reels, historias, posts y carruseles diseñados para barberías, salones, spas, restaurantes, tiendas y hoteles boutique. Cada sector tiene tipografía, paleta y edición propias.</p>
+<header id="inicio" class="hero hero-mini">
+  <div class="wrap hero-row">
+    <h1>Contenido que <span class="it">vende</span>, con su propia identidad.</h1>
     <div class="cta">
-      <a class="btn" href="#sectores">Ver el portafolio</a>
-      <a class="btn ghost" href="https://wa.me/5213320267301" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn ghost" href="https://wa.me/5213320267301" target="_blank" rel="noopener">WhatsApp</a>
     </div>
-    <div class="stats">
-      <div class="stat"><b>8</b><span>sectores</span></div>
-      <div class="stat"><b>24</b><span>reels</span></div>
-      <div class="stat"><b>24</b><span>historias</span></div>
-      <div class="stat"><b>24</b><span>posts</span></div>
-      <div class="stat"><b>24</b><span>carruseles</span></div>
-    </div>
-    <p class="honest">Todas las piezas son ejemplos de concepto creados por Oráculo Analytics con material de stock y textos propuestos. No son trabajos entregados a clientes.</p>
   </div>
 </header>
 
@@ -182,6 +178,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div>
 
 <main id="sectores"></main>
+<div class="wrap"><p class="honest">Todas las piezas son ejemplos de concepto creados por Oráculo Analytics con material de stock y textos propuestos. No son trabajos entregados a clientes.</p></div>
 
 <section class="band" id="paquetes">
   <div class="wrap">
@@ -254,30 +251,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 const SECTORS = [
-  { id:'barberia', name:'Barbería', tagline:'Cortes con carácter, cuidado y reservas por WhatsApp.',
-    font:'Oswald', fontCss:"'Oswald',Arial,sans-serif", fontNote:'Condensada, mayúsculas, máximo impacto.',
-    palette:['#0A0A0A','#C8102E','#F2F2F2'], edit:'Blanco y negro. Titulares que entran de lado con un corte seco, como un movimiento de navaja.' },
-  { id:'salon', name:'Salón de belleza', tagline:'Peinados y cuidado con un toque delicado y femenino.',
-    font:'Playfair Display', fontCss:"'Playfair Display',Georgia,serif", fontNote:'Serif en cursiva, elegante y cálida.',
-    palette:['#F4D6DC','#B98A7B','#FFFFFF'], edit:'Tonos pastel. Textos que suben con suavidad y se funden, en cursiva y con marco fino.' },
-  { id:'spa', name:'Spa', tagline:'Pausas que se sienten. Relajación en cada publicación.',
-    font:'Cormorant Garamond', fontCss:"'Cormorant Garamond',Georgia,serif", fontNote:'Serif fina, aire editorial y mucho espacio.',
-    palette:['#8A9A7B','#F3EEE4','#5F6B57'], edit:'Desaturado y lento. Textos que aparecen con fundidos largos, sin prisa.' },
-  { id:'restaurante', name:'Restaurante', tagline:'Platillos, mesas llenas y la invitación a sentarse.',
-    font:'Abril Fatface', fontCss:"'Abril Fatface',Georgia,serif", fontNote:'Display de alto contraste, para titulares que se antojan.',
-    palette:['#E0A526','#6B3E1F','#F6E9D0'], edit:'Tonos cálidos. Bloques que se deslizan y titulares que suben con ritmo de cocina.' },
-  { id:'negocio-general', name:'Negocio general', tagline:'Ofertas, productos y mensajes directos para vender hoy.',
-    font:'Archivo Black', fontCss:"'Archivo Black',Arial,sans-serif", fontNote:'Bloques pesados y mensajes cortos para ofertas.',
-    palette:['#FFD400','#111111','#FFFFFF'], edit:'Colores saturados. Bloques amarillos que entran en diagonal y mensajes directos.' },
-  { id:'marketing-digital', name:'Estudio creativo', tagline:'Campañas medidas para negocios que quieren crecer en redes.',
-    font:'Space Grotesk', fontCss:"'Space Grotesk',Arial,sans-serif", fontNote:'Geométrica moderna, técnica y limpia.',
-    palette:['#111111','#2F5BFF','#F5F5F5'], edit:'Blanco y negro con acento azul. Líneas de rejilla y textos que se deslizan con precisión.' },
-  { id:'tienda', name:'Tienda', tagline:'Productos nuevos y atención directa en tu tienda.',
+{ id:'hotel-boutique', name:'Hotel boutique', tagline:'Escapadas con encanto y reservas directas.',
+    font:'Cinzel', fontCss:"'Cinzel',Georgia,serif", fontNote:'Mayúsculas clásicas con Lato para el texto.',
+    palette:['#0E1A1F','#C9B37E','#F5EFE3'], edit:'Champán sobre oscuro. Fundidos lentos con letras espaciadas, como un título de película.' },
+{ id:'tienda', name:'Tienda', tagline:'Productos nuevos y atención directa en tu tienda.',
     font:'Montserrat', fontCss:"'Montserrat',Arial,sans-serif", fontNote:'Sans geométrica, sobria y de lectura rápida.',
     palette:['#F4EFE6','#1B1B1B','#B89B72'], edit:'Crema y negro. Barras de cine que se abren y textos que suben con calma.' },
-  { id:'hotel-boutique', name:'Hotel boutique', tagline:'Escapadas con encanto y reservas directas.',
-    font:'Cinzel', fontCss:"'Cinzel',Georgia,serif", fontNote:'Mayúsculas clásicas con Lato para el texto.',
-    palette:['#0E1A1F','#C9B37E','#F5EFE3'], edit:'Champán sobre oscuro. Fundidos lentos con letras espaciadas, como un título de película.' }
+{ id:'spa', name:'Spa', tagline:'Pausas que se sienten. Relajación en cada publicación.',
+    font:'Cormorant Garamond', fontCss:"'Cormorant Garamond',Georgia,serif", fontNote:'Serif fina, aire editorial y mucho espacio.',
+    palette:['#8A9A7B','#F3EEE4','#5F6B57'], edit:'Desaturado y lento. Textos que aparecen con fundidos largos, sin prisa.' },
+{ id:'salon', name:'Salón de belleza', tagline:'Peinados y cuidado con un toque delicado y femenino.',
+    font:'Playfair Display', fontCss:"'Playfair Display',Georgia,serif", fontNote:'Serif en cursiva, elegante y cálida.',
+    palette:['#F4D6DC','#B98A7B','#FFFFFF'], edit:'Tonos pastel. Textos que suben con suavidad y se funden, en cursiva y con marco fino.' },
+{ id:'barberia', name:'Barbería', tagline:'Cortes con carácter, cuidado y reservas por WhatsApp.',
+    font:'Oswald', fontCss:"'Oswald',Arial,sans-serif", fontNote:'Condensada, mayúsculas, máximo impacto.',
+    palette:['#0A0A0A','#C8102E','#F2F2F2'], edit:'Blanco y negro. Titulares que entran de lado con un corte seco, como un movimiento de navaja.' },
+{ id:'restaurante', name:'Restaurante', tagline:'Platillos, mesas llenas y la invitación a sentarse.',
+    font:'Abril Fatface', fontCss:"'Abril Fatface',Georgia,serif", fontNote:'Display de alto contraste, para titulares que se antojan.',
+    palette:['#E0A526','#6B3E1F','#F6E9D0'], edit:'Tonos cálidos. Bloques que se deslizan y titulares que suben con ritmo de cocina.' },
+{ id:'negocio-general', name:'Negocio general', tagline:'Ofertas, productos y mensajes directos para vender hoy.',
+    font:'Archivo Black', fontCss:"'Archivo Black',Arial,sans-serif", fontNote:'Bloques pesados y mensajes cortos para ofertas.',
+    palette:['#FFD400','#111111','#FFFFFF'], edit:'Colores saturados. Bloques amarillos que entran en diagonal y mensajes directos.' },
+{ id:'marketing-digital', name:'Estudio creativo', tagline:'Campañas medidas para negocios que quieren crecer en redes.',
+    font:'Space Grotesk', fontCss:"'Space Grotesk',Arial,sans-serif", fontNote:'Geométrica moderna, técnica y limpia.',
+    palette:['#111111','#2F5BFF','#F5F5F5'], edit:'Blanco y negro con acento azul. Líneas de rejilla y textos que se deslizan con precisión.' }
 ];
 
 const FORMATS = [
