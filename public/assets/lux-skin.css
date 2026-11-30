@@ -1,0 +1,22 @@
+/* Oráculo · piel de lujo para páginas internas */
+:root{--lx-gold:#CDA45E;--lx-ease:cubic-bezier(.2,.7,.1,1)}
+::selection{background:#CDA45E;color:#071314}
+.lx-grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:80;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lx-prog{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#9c7a3e,#CDA45E);transform-origin:0 50%;transform:scaleX(0);z-index:90}
+.lx-cur{position:fixed;left:0;top:0;width:0;height:0;z-index:95;pointer-events:none;opacity:0;transition:opacity .3s}
+.lx-cur.on{opacity:1}
+.lx-cur:before{content:"";position:absolute;left:-16px;top:-16px;width:32px;height:32px;border:1px solid rgba(205,164,94,.75);border-radius:50%;transition:transform .35s var(--lx-ease),background .35s,border-color .35s}
+.lx-cur.big:before{transform:scale(1.9);background:rgba(205,164,94,.12);border-color:rgba(205,164,94,.5)}
+@media(hover:none){.lx-cur{display:none}}
+/* tipografía sobria */
+h1,h2{font-weight:300!important;letter-spacing:-.035em}
+.nav{background:rgba(7,19,20,.78)!important;border-bottom:1px solid rgba(243,238,227,.12)!important;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.nav .nav-links a.link{font:500 12px 'IBM Plex Sans',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.nav .nav-cta{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+/* revelado */
+.lx-ready .lx-rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--lx-ease),transform 1s var(--lx-ease)}
+.lx-ready .lx-rv.lx-in{opacity:1;transform:none}
+/* botones y tarjetas con más porte */
+.btn,.btn-gold,.nav-cta{transition:transform .35s var(--lx-ease),box-shadow .35s,background .3s,color .3s,border-color .3s}
+.btn:hover,.btn-gold:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.lx-ready .lx-rv{opacity:1;transform:none}.lx-grain{display:none}}

@@ -604,7 +604,8 @@ footer.pro .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap
 
 
 
-<script src="/assets/lux.js?v=1" defer></script>
+
+
 
 <style id="lux">
 :root{--lx-bg:#071314;--lx-bg2:#0b1d1e;--lx-ivory:#F3EEE3;--lx-ink:#14201f;--lx-gold:#CDA45E;--lx-gold-d:#9c7a3e;--lx-line:rgba(243,238,227,.14);--lx-wa:#1d8f56;--lx-wa-d:#177548;--lx-ease:cubic-bezier(.2,.7,.1,1)}
@@ -691,6 +692,54 @@ a.lx-it:hover .go i{width:62px}
 .lx-meta .soon{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--lx-gold-d);border:1px solid rgba(156,122,62,.5);padding:7px 14px;border-radius:99px}
 .lx-posts{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:100%}
 .lx-posts img{position:static;width:100%;height:100%;min-width:0;min-height:0;transform:none!important;border-right:1px solid rgba(7,19,20,.6)}
+
+/* PORTAFOLIO · casos apilados (scroll) */
+.lx-cases{position:relative}
+.lx-case{position:sticky;top:calc(var(--nav-h) + 14px);display:block;aspect-ratio:1200/560;margin-bottom:clamp(40px,12vh,130px);border-radius:8px;overflow:hidden;color:#fff;text-decoration:none;background:#0d2423;box-shadow:0 40px 90px rgba(7,19,20,.4),0 0 0 1px rgba(7,19,20,.4);transform-origin:50% 0}
+.lx-case:last-child{margin-bottom:0}
+.lx-cimg{position:absolute;inset:0;display:block;overflow:hidden}
+.lx-cimg img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;display:block;transform:translateY(var(--py,0px)) scale(1.03);transition:transform 1.4s var(--lx-ease)}
+a.lx-case:hover .lx-cimg img{transform:translateY(var(--py,0px)) scale(1.08)}
+.lx-case:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,14,14,.92),rgba(5,14,14,.45) 28%,rgba(5,14,14,0) 52%),linear-gradient(to bottom,rgba(5,14,14,.55),rgba(5,14,14,0) 22%);pointer-events:none}
+.lx-ctop{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(16px,2.2vw,30px)}
+.lx-ctop .cnt{font:500 13px var(--sans);letter-spacing:.24em;color:#fff}
+.lx-ctop .cnt b{font-weight:500;opacity:.55}
+.lx-ctop .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.lx-ctop i{font:500 11px var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:99px;border:1px solid rgba(243,238,227,.45);background:rgba(7,19,20,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lx-cbot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:clamp(18px,2.6vw,40px)}
+.lx-cbot h3{font:300 clamp(34px,5.4vw,84px)/.98 var(--serif);letter-spacing:-.04em;margin:0;color:#fff}
+.lx-cbot .go{display:inline-flex;align-items:center;gap:14px;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.lx-cbot .arw{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--lx-gold);color:#071314;font:500 20px var(--sans);transition:transform .5s var(--lx-ease)}
+a.lx-case:hover .arw{transform:rotate(-45deg) scale(1.08)}
+.lx-cbot .soon{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;background:var(--lx-gold);color:#071314;padding:9px 16px;border-radius:99px}
+.lx-posts{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:100%}
+.lx-posts img{position:static!important;width:100%;height:100%;min-width:0;min-height:0;transform:none!important;border-right:1px solid rgba(7,19,20,.6)}
+/* menú a pantalla completa */
+.nav .nav-links{display:flex!important;align-items:center;gap:12px}
+.nav .nav-links a.link,.nav .nav-links a.lang{display:none!important}
+.lx-mb{display:inline-flex;align-items:center;gap:12px;background:transparent;border:1px solid rgba(243,238,227,.3);color:var(--lx-ivory);height:42px;padding:0 20px;border-radius:999px;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,color .3s}
+.lx-mb:hover{border-color:var(--lx-gold);color:var(--lx-gold)}
+.lx-mb i{display:block;width:16px;height:7px;border-block:1.5px solid currentColor}
+.lx-menu{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,56px);background:radial-gradient(900px 600px at 85% 10%,rgba(60,114,104,.3),transparent 60%),#050e0e;color:var(--lx-ivory);clip-path:circle(0 at calc(100% - 60px) 38px);visibility:hidden;transition:clip-path .9s var(--lx-ease),visibility 0s .9s}
+html.lx-open .lx-menu{clip-path:circle(150% at calc(100% - 60px) 38px);visibility:visible;transition:clip-path .9s var(--lx-ease),visibility 0s}
+html.lx-open{overflow:hidden}
+.lx-menu .mt{display:flex;justify-content:space-between;align-items:center}
+.lx-menu .mt span{font:500 12px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--lx-gold)}
+.lx-menu .mt button{background:transparent;border:1px solid rgba(243,238,227,.3);color:inherit;height:42px;padding:0 20px;border-radius:999px;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.lx-menu .mt button:hover{border-color:var(--lx-gold);color:var(--lx-gold)}
+.lx-menu nav{display:flex;flex-direction:column;gap:clamp(4px,1.4vh,14px)}
+.lx-menu nav a{display:flex;align-items:baseline;gap:clamp(14px,2vw,28px);font:300 clamp(46px,9vw,128px)/1.02 var(--serif);letter-spacing:-.045em;color:var(--lx-ivory);text-decoration:none;opacity:0;transform:translateY(40px);transition:opacity .8s var(--lx-ease),transform .8s var(--lx-ease),color .3s,padding .5s var(--lx-ease)}
+.lx-menu nav a small{font:500 12px var(--sans);letter-spacing:.24em;color:var(--lx-gold)}
+.lx-menu nav a:hover{color:var(--lx-gold);padding-left:clamp(8px,1.6vw,26px)}
+html.lx-open .lx-menu nav a{opacity:1;transform:none}
+html.lx-open .lx-menu nav a:nth-child(1){transition-delay:.25s,.25s,0s,0s}
+html.lx-open .lx-menu nav a:nth-child(2){transition-delay:.33s,.33s,0s,0s}
+html.lx-open .lx-menu nav a:nth-child(3){transition-delay:.41s,.41s,0s,0s}
+html.lx-open .lx-menu nav a:nth-child(4){transition-delay:.49s,.49s,0s,0s}
+.lx-menu .mf{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.lx-menu .mf small{font:400 13px var(--sans);letter-spacing:.1em;opacity:.55}
+@media(max-width:860px){.lx-case{aspect-ratio:4/3.4;top:calc(var(--nav-h) + 10px)}.lx-cimg img{object-position:left top}.lx-ctop .tags i:nth-child(n+2){display:none}.lx-cbot .go>span:first-child{display:none}.lx-cbot .arw{width:44px;height:44px}.lx-nwa{padding:10px 16px!important}.lx-cbot h3{font-size:34px}}
+
 /* SERVICIOS */
 section.lx-sv{background:var(--lx-bg)!important;position:relative;overflow:hidden;padding:clamp(88px,12vw,168px) 0;color:var(--lx-ivory)}
 .lx-sv:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 520px at 95% 0,rgba(60,114,104,.28),transparent 60%),radial-gradient(700px 420px at 0 100%,rgba(205,164,94,.09),transparent 60%);pointer-events:none}
@@ -745,7 +794,7 @@ footer.lx-foot{background:#040b0b!important;color:var(--lx-ivory)!important;padd
 @media(prefers-reduced-motion:reduce){.lx-hero h1 .ln>span{transform:none;animation:none}.lx-lead,.lx-btns,.lx-mosaic{animation:none}.lx-fr,.lx-mq .tr,.lx-cue,.lx-fab:before{animation:none}.lx-fig{clip-path:none}.lx-ready .lx-rv{opacity:1;transform:none}html{scroll-behavior:auto}.lx-grain{display:none}}
 @media(hover:none){.lx-cur{display:none}}
 </style>
-<script src="/assets/lux.js?v=1" defer></script>
+<script src="/assets/lux.js?v=3" defer></script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=5728519930705872&ev=PageView&noscript=1"></noscript>
@@ -760,9 +809,21 @@ footer.lx-foot{background:#040b0b!important;color:var(--lx-ivory)!important;padd
       <a class="link" href="#services">Services</a>
       <a class="nav-cta lx-nwa" href="https://wa.me/523320267301?text=Hi%20Eleazar%2C%20I%20saw%20your%20website%20and%20I%E2%80%99d%20like%20a%20free%20conversation." target="_blank" rel="noopener">WhatsApp</a>
       <a class="lang" href="/" hreflang="es" lang="es">ES</a>
+      <button class="lx-mb" type="button" aria-expanded="false" aria-controls="lxmenu"><i aria-hidden="true"></i>Menu</button>
     </nav>
   </div>
 </header>
+<div class="lx-menu" id="lxmenu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mt"><span>Oráculo Analytics</span><button type="button" class="lx-mc">Close</button></div>
+  <nav>
+    <a href="#portfolio"><small>01</small>Portfolio</a>
+    <a href="#services"><small>02</small>Services</a>
+    <a href="https://wa.me/523320267301?text=Hi%20Eleazar%2C%20I%20saw%20your%20website%20and%20I%E2%80%99d%20like%20a%20free%20conversation." target="_blank" rel="noopener"><small>03</small>WhatsApp</a>
+    <a href="/" hreflang="es" lang="es"><small>04</small>Español</a>
+  </nav>
+  <div class="mf"><a class="lx-btn lx-wa" href="https://wa.me/523320267301?text=Hi%20Eleazar%2C%20I%20saw%20your%20website%20and%20I%E2%80%99d%20like%20a%20free%20conversation." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8c.1.2 1.9 3 4.7 4.2 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>Message on WhatsApp</a><small>Ajijic, Jalisco</small></div>
+</div>
+
 <main id="main">
 <section class="lx-hero" id="top">
   <canvas class="lx-canvas" aria-hidden="true"></canvas>
@@ -786,7 +847,7 @@ footer.lx-foot{background:#040b0b!important;color:var(--lx-ivory)!important;padd
   <div class="lx-wrap">
     <p class="lx-lab lx-rv">Portfolio</p>
     <h2 class="lx-h2 lx-rv">Sites people fall for.</h2>
-    <div class="lx-gal"><div class="lx-it lx-rv" style="--dl:0.12s"><span class="lx-fig"><img data-par=".05" src="/assets/sitios/bvki.jpg" alt="BV KI" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-meta"><span class="n">01</span><h3>BV KI</h3><span class="soon">Coming soon</span></span></div><a class="lx-it lx-rv" style="--dl:0.00s" href="https://eleazarsoto.org/" target="_blank" rel="noopener"><span class="lx-fig"><img data-par=".05" src="/assets/sitios/eleazarsoto.jpg" alt="Eleazar Soto" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-meta"><span class="n">02</span><h3>Eleazar Soto</h3><span class="go"><span>Visit</span><i></i></span></span></a><a class="lx-it lx-rv" style="--dl:0.12s" href="https://alejandraconsultora.com/" target="_blank" rel="noopener"><span class="lx-fig"><img data-par=".05" src="/assets/sitios/alejandra.jpg" alt="Alejandra García Franco" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-meta"><span class="n">03</span><h3>Alejandra García Franco</h3><span class="go"><span>Visit</span><i></i></span></span></a><a class="lx-it lx-rv" style="--dl:0.00s" href="https://lacasadijulieta.com/" target="_blank" rel="noopener"><span class="lx-fig"><img data-par=".05" src="/assets/sitios/casa-julieta.jpg" alt="La Casa di Julieta" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-meta"><span class="n">04</span><h3>La Casa di Julieta</h3><span class="go"><span>Visit</span><i></i></span></span></a><a class="lx-it lx-rv" style="--dl:0.12s" href="https://psicoeducale.alejandraconsultora.com/" target="_blank" rel="noopener"><span class="lx-fig"><img data-par=".05" src="/assets/sitios/psicoeducale.jpg" alt="PsicoEducAle" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-meta"><span class="n">05</span><h3>PsicoEducAle</h3><span class="go"><span>Visit</span><i></i></span></span></a><a class="lx-it lx-rv" style="--dl:0.00s" href="https://rezzonante.com/" target="_blank" rel="noopener"><span class="lx-fig"><img data-par=".05" src="/assets/sitios/rezzonante.jpg" alt="Rezzonante" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-meta"><span class="n">06</span><h3>Rezzonante</h3><span class="go"><span>Visit</span><i></i></span></span></a><div class="lx-it lx-rv" style="--dl:0.12s"><span class="lx-fig"><img data-par=".05" src="/assets/sitios/puerta-azul.jpg" alt="La Puerta Azul" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-meta"><span class="n">07</span><h3>La Puerta Azul</h3><span class="soon">Coming soon</span></span></div><a class="lx-it lx-rv" style="--dl:0.00s" href="/portafolio/"><span class="lx-fig"><span class="lx-posts"><img src="/portafolio/assets/salon/posts/post-1.jpg" alt="" loading="lazy" decoding="async"><img src="/portafolio/assets/restaurante/posts/post-1.jpg" alt="" loading="lazy" decoding="async"><img src="/portafolio/assets/hotel-boutique/posts/post-1.jpg" alt="" loading="lazy" decoding="async"><img src="/portafolio/assets/barberia/posts/post-1.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="lx-meta"><span class="n">08</span><h3>Social content</h3><span class="go"><span>Reels</span><i></i></span></span></a></div>
+    <div class="lx-cases"><div class="lx-case lx-soonc"><span class="lx-cimg"><img data-par=".04" src="/assets/sitios/bvki.jpg" alt="BV KI" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-ctop"><span class="cnt">01 <b>/ 08</b></span><span class="tags"><i>Shiatsu & massage</i><i>Website</i></span></span><span class="lx-cbot"><h3>BV KI</h3><span class="soon">Coming soon</span></span></div><a class="lx-case lx-hov" href="https://eleazarsoto.org/" target="_blank" rel="noopener"><span class="lx-cimg"><img data-par=".04" src="/assets/sitios/eleazarsoto.jpg" alt="Eleazar Soto" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-ctop"><span class="cnt">02 <b>/ 08</b></span><span class="tags"><i>Music</i><i>Website</i></span></span><span class="lx-cbot"><h3>Eleazar Soto</h3><span class="go"><span>Visit</span><span class="arw">↗</span></span></span></a><a class="lx-case lx-hov" href="https://alejandraconsultora.com/" target="_blank" rel="noopener"><span class="lx-cimg"><img data-par=".04" src="/assets/sitios/alejandra.jpg" alt="Alejandra García Franco" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-ctop"><span class="cnt">03 <b>/ 08</b></span><span class="tags"><i>Psychology</i><i>Website</i></span></span><span class="lx-cbot"><h3>Alejandra García Franco</h3><span class="go"><span>Visit</span><span class="arw">↗</span></span></span></a><a class="lx-case lx-hov" href="https://lacasadijulieta.com/" target="_blank" rel="noopener"><span class="lx-cimg"><img data-par=".04" src="/assets/sitios/casa-julieta.jpg" alt="La Casa di Julieta" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-ctop"><span class="cnt">04 <b>/ 08</b></span><span class="tags"><i>Italian kitchen</i><i>Website</i></span></span><span class="lx-cbot"><h3>La Casa di Julieta</h3><span class="go"><span>Visit</span><span class="arw">↗</span></span></span></a><a class="lx-case lx-hov" href="https://psicoeducale.alejandraconsultora.com/" target="_blank" rel="noopener"><span class="lx-cimg"><img data-par=".04" src="/assets/sitios/psicoeducale.jpg" alt="PsicoEducAle" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-ctop"><span class="cnt">05 <b>/ 08</b></span><span class="tags"><i>Child psychology</i><i>Website</i></span></span><span class="lx-cbot"><h3>PsicoEducAle</h3><span class="go"><span>Visit</span><span class="arw">↗</span></span></span></a><a class="lx-case lx-hov" href="https://rezzonante.com/" target="_blank" rel="noopener"><span class="lx-cimg"><img data-par=".04" src="/assets/sitios/rezzonante.jpg" alt="Rezzonante" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-ctop"><span class="cnt">06 <b>/ 08</b></span><span class="tags"><i>Music & studio</i><i>Website</i></span></span><span class="lx-cbot"><h3>Rezzonante</h3><span class="go"><span>Visit</span><span class="arw">↗</span></span></span></a><div class="lx-case lx-soonc"><span class="lx-cimg"><img data-par=".04" src="/assets/sitios/puerta-azul.jpg" alt="La Puerta Azul" width="1200" height="560" loading="lazy" decoding="async"></span><span class="lx-ctop"><span class="cnt">07 <b>/ 08</b></span><span class="tags"><i>Artist residency</i><i>Website</i></span></span><span class="lx-cbot"><h3>La Puerta Azul</h3><span class="soon">Coming soon</span></span></div><a class="lx-case lx-hov" href="/portafolio/"><span class="lx-cimg"><span class="lx-posts"><img src="/portafolio/assets/salon/posts/post-1.jpg" alt="" loading="lazy" decoding="async"><img src="/portafolio/assets/restaurante/posts/post-1.jpg" alt="" loading="lazy" decoding="async"><img src="/portafolio/assets/hotel-boutique/posts/post-1.jpg" alt="" loading="lazy" decoding="async"><img src="/portafolio/assets/barberia/posts/post-1.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="lx-ctop"><span class="cnt">08 <b>/ 08</b></span><span class="tags"><i>Reels</i><i>Stories</i><i>Posts</i></span></span><span class="lx-cbot"><h3>Social content</h3><span class="go"><span>Visit</span><span class="arw">→</span></span></span></a></div>
   </div>
 </section>
 <section class="lx-sv" id="services">

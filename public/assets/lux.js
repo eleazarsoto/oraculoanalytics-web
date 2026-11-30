@@ -5,6 +5,12 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16)};
 
+/* 0 · páginas internas: grano, progreso y revelado automático */
+if(!document.querySelector('.lx-hero')){
+  if(!document.querySelector('.lx-grain')){var g=document.createElement('div');g.className='lx-grain';g.setAttribute('aria-hidden','true');document.body.appendChild(g);}
+  if(!document.querySelector('.lx-prog')&&!document.querySelector('.progress')){var pg=document.createElement('div');pg.className='lx-prog';pg.setAttribute('aria-hidden','true');document.body.appendChild(pg);}
+  [].slice.call(document.querySelectorAll('main section:not(.lp-hero):not(.hero):not(.proofband) h2, main section:not(.lp-hero):not(.hero):not(.proofband) .wrap > *:not(h2), .band h2, .band .wrap > *')).forEach(function(e,i){if(!e.closest('header')&&!e.classList.contains('lx-rv')&&!e.closest('.lx-rv')){e.classList.add('lx-rv');}});
+}
 /* 1 · barra de progreso y navegación */
 var bar=document.querySelector('.lx-prog'),nav=document.querySelector('.nav');
 /* 2 · revelado al hacer scroll */
@@ -81,4 +87,12 @@ if(c&&c.getContext){
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)start();},{threshold:0}).observe(c);}
   start();
 }
+})();
+/* 8 · menú a pantalla completa */
+(function(){
+  var h=document.documentElement,b=document.querySelector('.lx-mb'),m=document.querySelector('.lx-menu');if(!b||!m)return;
+  function set(o){h.classList.toggle('lx-open',o);b.setAttribute('aria-expanded',o?'true':'false');if(o){var f=m.querySelector('.lx-mc');f&&f.focus();}else{b.focus();}}
+  b.addEventListener('click',function(){set(!h.classList.contains('lx-open'));});
+  m.addEventListener('click',function(e){if(e.target.closest('.lx-mc')||e.target.closest('nav a'))set(false);});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('lx-open'))set(false);});
 })();
