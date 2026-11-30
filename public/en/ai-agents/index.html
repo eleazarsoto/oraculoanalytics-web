@@ -595,6 +595,17 @@ footer.pro .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap
 .legal .upd{font:600 14px var(--sans);color:var(--clay);}
 @media (max-width:860px){.lp-cards,.lp-steps,.lp-why{grid-template-columns:1fr;}}
 </style>
+<style id="min3">
+.ia-grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ia-card.mini{padding:26px 26px}.ia-card.mini h3{font-size:clamp(22px,2.2vw,28px);margin:6px 0 8px}.ia-card.mini p{margin:0;font-size:16px}
+.ia-proof.min li{padding:18px 0}
+.lp-pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.lp-pf a{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .3s;background:#fff}
+.lp-pf a:hover{transform:translateY(-4px)}
+.lp-pf img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.lp-pf-note{font:400 14px/1.6 var(--sans);color:var(--ink-soft);margin:16px 0 0}
+@media(max-width:700px){.ia-grid.g4{grid-template-columns:1fr}.lp-pf{grid-template-columns:1fr 1fr}.lp-pf a:last-child{display:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -641,94 +652,21 @@ footer.pro .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap
   <div class="wrap has-v"><div>
     <p class="lp-eyebrow">AI agents · Automation · Custom software</p>
     <h1>A digital team that works <em>while you serve your customers.</em></h1>
-    <p class="lead">I build AI agents that look after your customers, workflows that handle repetitive tasks on their own, and tools tailored to the way you work. You decide what gets automated and approve what matters; the system does the rest.</p>
+    <p class="lead">AI agents and automations that serve your customers and do repetitive tasks on their own. You approve; the system does the rest.</p>
     <div class="btns"><a class="btn btn-gold" href="https://wa.me/523320267301?text=Hi%20Eleazar%2C%20I%20saw%20your%20AI%20agents%20page%20and%20I%27d%20like%20to%20automate%20a%20task%20in%20my%20business." target="_blank" rel="noopener">Tell me what you want to automate <span class="arrow" aria-hidden="true">→</span></a><a class="btn-link" href="#examples">See what's already running</a></div>
     <ul class="assure"><li>Free 20-minute review</li><li>We start with a small pilot</li><li>Fixed price before we begin</li></ul>
     </div>
     <div class="hero-visual"><div class="agent" aria-label="Example conversation with an AI agent"><div class="ag-top"><span class="ag-av" aria-hidden="true"><i style="height:7px"></i><i style="height:11px"></i><i style="height:15px"></i></span><div><b>Internal agent</b><small>Works with your files and email</small></div><span class="ag-ch">Office</span></div><div class="ag-log"><div class="msg c">Can you generate this month's receipts?</div><div class="msg a"><em>AI agent</em>Done: I generated 18 receipts from the client spreadsheet. Should I send them to the office?</div><div class="msg c">Yes, send them.</div><div class="msg a"><em>AI agent</em>Sent to both office inboxes. Three clients need an invoice instead; I set them aside for you to review.</div><div class="typing" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="ag-ev"><div class="ev"><b>Receipts</b>18 generated</div><div class="ev"><b>Email</b>Sent to the office</div><div class="ev"><b>Pending</b>3 invoices to review</div></div></div></div>
   </div>
 </section>
-
 <section class="proofband" aria-label="Numbers"><div class="wrap"><div class="pb-stats"><div><b>24/7</b><span>Your AI agent answers at any hour, in English or Spanish</span></div><div><b>5</b><span>AI and automation systems running today at Oráculo</span></div><div><b>20 min</b><span>Free review to find what to automate first</span></div><div><b>2014</b><span>Working at Lakeside, in person, since</span></div></div><div class="pb-tools"><small>Connects with what you already use</small><span>WhatsApp Business</span><span>Google</span><span>Gmail</span><span>Google Sheets</span><span>Facebook</span><span>Instagram</span><span>Claude</span><span>n8n</span><span>Zoho</span></div></div></section>
-
-<section class="section" id="what-i-build">
-  <div class="wrap">
-    <div class="ia-head"><div><p class="label">What I build</p>
-    <h2>Four ways to take hours off your plate.</h2>
-    <p class="sub">If a task repeats the same way every week, it can almost always be automated. If it needs judgment, an AI agent can prepare it and you just review it.</p>
-    </div><svg class="hub" viewBox="0 0 420 380" role="img" aria-label="Your AI agent"><line class="ln" x1="210" y1="190" x2="210" y2="52"/><line class="ln" x1="210" y1="190" x2="340" y2="121"/><line class="ln" x1="210" y1="190" x2="340" y2="259"/><line class="ln" x1="210" y1="190" x2="210" y2="328"/><line class="ln" x1="210" y1="190" x2="80" y2="259"/><line class="ln" x1="210" y1="190" x2="80" y2="121"/><g class="nd"><rect x="174" y="36" width="72" height="32" rx="16"/><text x="210" y="56" text-anchor="middle">WhatsApp</text></g><g class="nd"><rect x="308" y="105" width="64" height="32" rx="16"/><text x="340" y="126" text-anchor="middle">Website</text></g><g class="nd"><rect x="311" y="243" width="57" height="32" rx="16"/><text x="340" y="264" text-anchor="middle">Google</text></g><g class="nd"><rect x="185" y="312" width="50" height="32" rx="16"/><text x="210" y="332" text-anchor="middle">Email</text></g><g class="nd"><rect x="30" y="243" width="100" height="32" rx="16"/><text x="80" y="264" text-anchor="middle">Spreadsheets</text></g><g class="nd"><rect x="30" y="105" width="100" height="32" rx="16"/><text x="80" y="125" text-anchor="middle">Social media</text></g><g class="core"><circle class="o" cx="210" cy="190" r="58"/><circle cx="210" cy="190" r="58" fill="#CE9A45"/><text x="210" y="186" text-anchor="middle" fill="#0A1D1D" style="font:600 14px 'IBM Plex Sans',sans-serif">Your AI</text><text x="210" y="205" text-anchor="middle" fill="#0A1D1D" style="font:600 14px 'IBM Plex Sans',sans-serif">agent</text></g></svg></div>
-    <div class="ia-grid">
-      <div class="ia-card"><span class="k">For your customers</span><h3>AI agents that answer</h3><p>An assistant that replies on your WhatsApp or your website, at any hour, in English or Spanish, with your business's real information: prices, hours, availability, location.</p><ul><li>Books, takes orders or quotes by your rules</li><li>If it doesn't know something, it doesn't make it up: it hands the conversation to you</li><li>Saves every contact so you can follow up</li></ul><p class="for">Ideal if you answer the same questions every day or miss messages after hours.</p></div>
-      <div class="ia-card"><span class="k">For your team</span><h3>Internal agents</h3><p>An assistant that works with your email, files and spreadsheets: it summarizes, organizes, looks things up and drafts replies, quotes or reports.</p><ul><li>You approve before anything goes out</li><li>Works with the tools you already use</li><li>Learns your formats and the way you write</li></ul><p class="for">Ideal if you or your team spend hours on repetitive desk work.</p></div>
-      <div class="ia-card"><span class="k">Between your tools</span><h3>Process automation</h3><p>Workflows that connect what you already use (Google Drive and Sheets, email, WhatsApp, social media, your invoicing system) so information moves on its own, with no copy and paste.</p><ul><li>Receipts, notices and reminders sent automatically</li><li>Reports that land in your inbox every Monday</li><li>Posts that publish themselves from a calendar</li></ul><p class="for">Ideal if the same information gets entered two or three times.</p></div>
-      <div class="ia-card"><span class="k">Made to measure</span><h3>Software for your business</h3><p>Simple web tools built around the way you work: dashboards, quote builders, client portals and tracking systems, without paying for licenses you don't use.</p><ul><li>Works on your computer or your phone</li><li>Your data lives in your accounts, not mine</li><li>Grows in stages, as you need it</li></ul><p class="for">Ideal if no off-the-shelf program fits how you work.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="examples">
-  <div class="wrap">
-    <p class="label">Already running</p>
-    <h2>Before selling it, I built it for my own business.</h2>
-    <p class="sub">These systems run today at Oráculo Analytics. They're the same kind of tools I build for you.</p>
-    <ul class="ia-proof">
-      <li><span class="st">Running</span><b>AI assistant on this site</b>"Ask Oráculo" answers questions about services and prices with the business's own information, at any hour. Try it with the button at the bottom right.</li>
-      <li><span class="st">Running</span><b>A report that writes itself</b>When someone takes the self-check, AI writes their personalized report, it reaches their inbox within minutes and I get a WhatsApp alert.</li>
-      <li><span class="st">Running</span><b>Automatic follow-up</b>Every contact is saved to a database and gets a follow-up message after 3 and 7 days, without me having to remember.</li>
-      <li><span class="st">Running</span><b>Social media that posts itself</b>I approve the month's calendar in a spreadsheet and the posts go out to Facebook and Instagram on their own, with image and caption.</li>
-      <li><span class="st">Running</span><b>Project control center</b>My own software with each client's roadmap, to-dos, approvals and alerts for anything running late.</li>
-      <li><span class="st p">Pilot in progress</span><b>Receipts that generate themselves</b>For an office: client data in a Drive spreadsheet, and receipts generated and sent from their invoicing system.</li>
-    </ul>
-    <div class="ia-flow"><small>What a workflow looks like inside · the self-check report</small><ol><li>Someone fills out the form on the site</li><li>The answers are saved to a spreadsheet</li><li>AI writes the report for their type of business</li><li>The report reaches their inbox in minutes</li><li>I get a WhatsApp alert to follow up</li></ol></div>
-  </div>
-</section>
-
-<section class="section" id="how-it-works">
-  <div class="wrap">
-    <p class="label">How we work</p>
-    <h2>We start with a single task.</h2>
-    <ol class="lp-steps">
-      <li><b>1. Free review</b>20 minutes to find the repetitive task that costs you the most hours.</li>
-      <li><b>2. Process map</b>We look at how it's done today, step by step, with your real files and tools.</li>
-      <li><b>3. Fixed-price pilot</b>I automate that task first. You test it with your everyday work.</li>
-      <li><b>4. Grow in stages</b>If it works, we move on to the next one, with monthly support if you need it.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="section" id="ground-rules">
-  <div class="wrap">
-    <p class="label">Feet on the ground</p>
-    <h2>Artificial intelligence, with clear rules.</h2>
-    <ul class="lp-why">
-      <li><b>You approve what matters.</b> Anything sent in your business's name can go through you first.</li>
-      <li><b>It doesn't make things up.</b> The agent works with your information and, if it doesn't know something, hands the conversation to a person.</li>
-      <li><b>Your data stays with you.</b> Everything lives in your accounts and your customers' information is never shared.</li>
-      <li><b>Measured in hours and pesos.</b> Before and after the pilot we measure how much time each task saves you.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="wrap">
-    <p class="label">FAQ</p>
-    <h2>What people usually ask me.</h2>
-    <div class="faq">
-      <details><summary>Do I need to know about technology?</summary><p>No. You explain how you do the task today and I take care of the technical side. At the end I show you how to use it in plain words.</p></details>
-      <details><summary>What if the agent makes a mistake?</summary><p>That's why we start with a pilot and with rules: the agent only answers with your information, important actions go through your approval and, if something isn't clear, it hands the conversation to you. We fine-tune it with real cases from the first weeks.</p></details>
-      <details><summary>How much does it cost?</summary><p>Process automation starts at $8,000 MXN for two workflows. AI agents and custom software depend on what each one does: after the free review I give you a fixed price for the pilot, before we start. Some third-party tools, such as AI usage or automation platforms, have a monthly cost that I explain from the beginning.</p></details>
-      <details><summary>Which tools do you work with?</summary><p>The ones you already use whenever possible: Google Drive and Sheets, Gmail, WhatsApp Business, Facebook and Instagram, your invoicing system or point of sale. To connect them I use automation platforms and top-tier artificial intelligence models.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="lp-end" id="contact">
-  <div class="wrap">
-    <h2>Which task would you like to never do by hand again?</h2>
-    <p class="sub">Tell me on WhatsApp and I'll tell you whether it can be automated and where we'd start. I reply within 24 hours.</p>
-    <div class="btns"><a class="btn btn-gold" href="https://wa.me/523320267301?text=Hi%20Eleazar%2C%20I%20saw%20your%20AI%20agents%20page%20and%20I%27d%20like%20to%20automate%20a%20task%20in%20my%20business." target="_blank" rel="noopener">Message me on WhatsApp <span class="arrow" aria-hidden="true">→</span></a><a class="btn-link" href="/en/">See all services</a></div>
-  </div>
-</section>
+<section class="section" id="what-i-build"><div class="wrap"><p class="label">What I build</p><h2>Four ways to take hours off your plate.</h2><div class="ia-grid g4"><div class="ia-card mini"><span class="k">For your customers</span><h3>Agents that answer</h3><p>WhatsApp and your website, any hour, in English and Spanish.</p></div><div class="ia-card mini"><span class="k">For your team</span><h3>Internal agents</h3><p>Summaries, sorting and drafts from your email and files.</p></div><div class="ia-card mini"><span class="k">Between your tools</span><h3>Automation</h3><p>Receipts, notices and reports that send themselves.</p></div><div class="ia-card mini"><span class="k">Built for you</span><h3>Software</h3><p>Dashboards, quote tools and customer portals.</p></div></div></div></section>
+<section class="section" id="examples"><div class="wrap"><p class="label">What's already running</p><h2>Tested first in my own business.</h2><ul class="ia-proof min"><li><span class="st">Running</span><b>AI assistant on this site</b>Answers questions any hour. Try it, bottom right.</li><li><span class="st">Running</span><b>A report that writes itself</b>AI drafts it and it reaches you by email in minutes.</li><li><span class="st">Running</span><b>Automatic follow-up</b>A message at 3 and 7 days, no reminders needed.</li><li><span class="st">Running</span><b>Social posts on autopilot</b>I approve the month and posts go out to Facebook and Instagram.</li><li><span class="st">Running</span><b>Control center</b>My own software with to-dos and alerts.</li><li><span class="st p">Pilot in progress</span><b>Receipts that generate themselves</b>For an office, from a Drive sheet.</li></ul></div></section>
+<section class="section" id="portafolio"><div class="wrap"><p class="label">Portfolio</p><h2>Content that goes with the automation.</h2><div class="lp-pf"><a href="/portafolio/#marketing-digital" aria-label="See the portfolio"><img src="/portafolio/assets/marketing-digital/posts/post-1.jpg" alt="" loading="lazy" decoding="async"></a><a href="/portafolio/#marketing-digital" aria-label="See the portfolio"><img src="/portafolio/assets/marketing-digital/posts/post-2.jpg" alt="" loading="lazy" decoding="async"></a><a href="/portafolio/#marketing-digital" aria-label="See the portfolio"><img src="/portafolio/assets/marketing-digital/posts/post-3.jpg" alt="" loading="lazy" decoding="async"></a></div><p class="lp-pf-note">Concept examples with stock material, not work delivered to clients. The portfolio is in Spanish.</p><div class="btns" style="margin-top:26px"><a class="btn btn-gold" href="/portafolio/#marketing-digital">See the portfolio <span class="arrow" aria-hidden="true">→</span></a></div></div></section>
+<section class="section" id="how-it-works"><div class="wrap"><p class="label">How we work</p><h2>We start with one task.</h2><ol class="lp-steps"><li><b>1. Free review</b>20 minutes to find the task that takes the most hours.</li><li><b>2. Process map</b>We see how it’s done today, step by step.</li><li><b>3. Fixed-price pilot</b>I automate that task first.</li><li><b>4. Grow in parts</b>If it works, we move on to the next one.</li></ol></div></section>
+<section class="section" id="ground-rules"><div class="wrap"><p class="label">Feet on the ground</p><h2>AI with clear rules.</h2><ul class="lp-why"><li><b>You approve what matters.</b> Before anything goes out in your business’s name.</li><li><b>It doesn’t make things up.</b> If it doesn’t know, it hands the conversation to a person.</li><li><b>Your data stays with you.</b> Everything lives in your accounts.</li><li><b>Measured in hours and pesos.</b> Before and after the pilot.</li></ul></div></section>
+<section class="section" id="faq"><div class="wrap"><p class="label">Questions</p><h2>What people usually ask.</h2><div class="faq"><details><summary>Do I need to know tech?</summary><p>No. You explain how you do the task today and I handle the technical part.</p></details><details><summary>How much does it cost?</summary><p>Automation from $8,000 MXN for two flows. Agents and software get a fixed price after the free review. Some third-party tools have a monthly cost that I explain from the start.</p></details><details><summary>What if the agent gets it wrong?</summary><p>We start with a pilot and rules: it answers only with your information and important actions go through you.</p></details></div></div></section>
+<section class="lp-end" id="contact"><div class="wrap"><h2>What task would you like to never do by hand again?</h2><p class="sub">Tell me on WhatsApp. I reply within 24 hours.</p><div class="btns"><a class="btn btn-gold" href="https://wa.me/523320267301?text=Hi%20Eleazar%2C%20I%20saw%20your%20AI%20agents%20page%20and%20I%27d%20like%20to%20automate%20a%20task%20in%20my%20business." target="_blank" rel="noopener">Message me on WhatsApp <span class="arrow" aria-hidden="true">→</span></a><a class="btn-link" href="/en/">See all services</a></div></div></section>
 </main>
 
 <footer class="pro">

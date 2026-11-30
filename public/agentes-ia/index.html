@@ -595,6 +595,17 @@ footer.pro .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap
 .legal .upd{font:600 14px var(--sans);color:var(--clay);}
 @media (max-width:860px){.lp-cards,.lp-steps,.lp-why{grid-template-columns:1fr;}}
 </style>
+<style id="min3">
+.ia-grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ia-card.mini{padding:26px 26px}.ia-card.mini h3{font-size:clamp(22px,2.2vw,28px);margin:6px 0 8px}.ia-card.mini p{margin:0;font-size:16px}
+.ia-proof.min li{padding:18px 0}
+.lp-pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.lp-pf a{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .3s;background:#fff}
+.lp-pf a:hover{transform:translateY(-4px)}
+.lp-pf img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.lp-pf-note{font:400 14px/1.6 var(--sans);color:var(--ink-soft);margin:16px 0 0}
+@media(max-width:700px){.ia-grid.g4{grid-template-columns:1fr}.lp-pf{grid-template-columns:1fr 1fr}.lp-pf a:last-child{display:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -641,94 +652,21 @@ footer.pro .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap
   <div class="wrap has-v"><div>
     <p class="lp-eyebrow">Agentes de IA · Automatización · Software a la medida</p>
     <h1>Un equipo digital que trabaja <em>mientras usted atiende.</em></h1>
-    <p class="lead">Construyo agentes de inteligencia artificial que atienden a sus clientes, flujos que hacen solas las tareas repetidas y herramientas a la medida de su forma de trabajar. Usted decide qué se automatiza y aprueba lo importante; el sistema hace el resto.</p>
+    <p class="lead">Agentes de IA y automatizaciones que atienden a sus clientes y hacen solas las tareas repetidas. Usted aprueba; el sistema hace el resto.</p>
     <div class="btns"><a class="btn btn-gold" href="https://wa.me/523320267301?text=Hola%20Eleazar%2C%20vi%20la%20p%C3%A1gina%20de%20agentes%20de%20IA%20y%20quiero%20automatizar%20una%20tarea%20de%20mi%20negocio." target="_blank" rel="noopener">Contarle qué tarea quiero automatizar <span class="arrow" aria-hidden="true">→</span></a><a class="btn-link" href="#ejemplos">Ver lo que ya funciona</a></div>
     <ul class="assure"><li>Revisión gratis de 20 minutos</li><li>Empezamos con un piloto pequeño</li><li>Precio cerrado antes de empezar</li></ul>
     </div>
     <div class="hero-visual"><div class="agent" aria-label="Ejemplo de conversación con un agente de IA"><div class="ag-top"><span class="ag-av" aria-hidden="true"><i style="height:7px"></i><i style="height:11px"></i><i style="height:15px"></i></span><div><b>Agente interno</b><small>Trabaja con sus archivos y su correo</small></div><span class="ag-ch">Oficina</span></div><div class="ag-log"><div class="msg c">¿Me generas los recibos de este mes?</div><div class="msg a"><em>Agente de IA</em>Listo: generé 18 recibos con los datos de la hoja de clientes. ¿Los envío a la oficina?</div><div class="msg c">Sí, envíalos.</div><div class="msg a"><em>Agente de IA</em>Enviados a las dos cuentas de la oficina. Tres clientes piden factura; se los dejé aparte para que usted los revise.</div><div class="typing" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="ag-ev"><div class="ev"><b>Recibos</b>18 generados</div><div class="ev"><b>Correo</b>Enviados a la oficina</div><div class="ev"><b>Pendientes</b>3 facturas para revisar</div></div></div></div>
   </div>
 </section>
-
 <section class="proofband" aria-label="Cifras"><div class="wrap"><div class="pb-stats"><div><b>24/7</b><span>Su agente de IA atiende a cualquier hora, en español o inglés</span></div><div><b>5</b><span>Sistemas con IA y automatización funcionando hoy en Oráculo</span></div><div><b>20 min</b><span>Revisión gratis para encontrar qué automatizar primero</span></div><div><b>2014</b><span>Trabajando en la Ribera de Chapala, en persona</span></div></div><div class="pb-tools"><small>Se conecta con lo que ya usa</small><span>WhatsApp Business</span><span>Google</span><span>Gmail</span><span>Google Sheets</span><span>Facebook</span><span>Instagram</span><span>Claude</span><span>n8n</span><span>Zoho</span></div></div></section>
-
-<section class="section" id="que-construyo">
-  <div class="wrap">
-    <div class="ia-head"><div><p class="label">Qué construyo</p>
-    <h2>Cuatro formas de quitarle horas de encima.</h2>
-    <p class="sub">Si una tarea se repite igual cada semana, casi siempre se puede automatizar. Si necesita criterio, un agente de IA puede prepararla y usted solo la revisa.</p>
-    </div><svg class="hub" viewBox="0 0 420 380" role="img" aria-label="Su agente de IA"><line class="ln" x1="210" y1="190" x2="210" y2="52"/><line class="ln" x1="210" y1="190" x2="340" y2="121"/><line class="ln" x1="210" y1="190" x2="340" y2="259"/><line class="ln" x1="210" y1="190" x2="210" y2="328"/><line class="ln" x1="210" y1="190" x2="80" y2="259"/><line class="ln" x1="210" y1="190" x2="80" y2="121"/><g class="nd"><rect x="174" y="36" width="72" height="32" rx="16"/><text x="210" y="56" text-anchor="middle">WhatsApp</text></g><g class="nd"><rect x="301" y="105" width="79" height="32" rx="16"/><text x="340" y="126" text-anchor="middle">Sitio web</text></g><g class="nd"><rect x="311" y="243" width="57" height="32" rx="16"/><text x="340" y="264" text-anchor="middle">Google</text></g><g class="nd"><rect x="181" y="312" width="57" height="32" rx="16"/><text x="210" y="332" text-anchor="middle">Correo</text></g><g class="nd"><rect x="15" y="243" width="129" height="32" rx="16"/><text x="80" y="264" text-anchor="middle">Hojas de cálculo</text></g><g class="nd"><rect x="23" y="105" width="115" height="32" rx="16"/><text x="80" y="125" text-anchor="middle">Redes sociales</text></g><g class="core"><circle class="o" cx="210" cy="190" r="58"/><circle cx="210" cy="190" r="58" fill="#CE9A45"/><text x="210" y="186" text-anchor="middle" fill="#0A1D1D" style="font:600 14px 'IBM Plex Sans',sans-serif">Su agente</text><text x="210" y="205" text-anchor="middle" fill="#0A1D1D" style="font:600 14px 'IBM Plex Sans',sans-serif">de IA</text></g></svg></div>
-    <div class="ia-grid">
-      <div class="ia-card"><span class="k">Para sus clientes</span><h3>Agentes de IA que atienden</h3><p>Un asistente que responde en su WhatsApp o en su sitio, a cualquier hora y en español o inglés, con la información real de su negocio: precios, horarios, disponibilidad, ubicación.</p><ul><li>Agenda, toma pedidos o cotiza según sus reglas</li><li>Si no sabe algo, no lo inventa: le pasa la conversación a usted</li><li>Guarda cada contacto para darle seguimiento</li></ul><p class="for">Ideal si contesta lo mismo todos los días o pierde mensajes fuera de horario.</p></div>
-      <div class="ia-card"><span class="k">Para su equipo</span><h3>Agentes internos</h3><p>Un asistente que trabaja con sus correos, archivos y hojas de cálculo: resume, ordena, busca información y prepara borradores de respuestas, cotizaciones o reportes.</p><ul><li>Usted aprueba antes de que algo salga</li><li>Trabaja con las herramientas que ya usa</li><li>Aprende sus formatos y su manera de escribir</li></ul><p class="for">Ideal si usted o su equipo pasan horas en trabajo de escritorio repetido.</p></div>
-      <div class="ia-card"><span class="k">Entre sus herramientas</span><h3>Automatización de procesos</h3><p>Flujos que conectan lo que ya usa (Google Drive y Sheets, correo, WhatsApp, redes, su sistema de facturación) para que la información pase de un lado a otro sin copiar y pegar.</p><ul><li>Recibos, avisos y recordatorios que se envían solos</li><li>Reportes que llegan cada lunes a su correo</li><li>Publicaciones que salen solas desde un calendario</li></ul><p class="for">Ideal si la misma información se captura dos o tres veces.</p></div>
-      <div class="ia-card"><span class="k">A su medida</span><h3>Software para su negocio</h3><p>Herramientas web sencillas hechas para su forma de trabajar: paneles de control, cotizadores, portales para clientes y sistemas de seguimiento, sin pagar licencias que no usa.</p><ul><li>Se usa desde la computadora o el celular</li><li>Sus datos en sus cuentas, no en las mías</li><li>Crece por partes, según lo vaya necesitando</li></ul><p class="for">Ideal si ningún programa del mercado se ajusta a cómo trabaja.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="ejemplos">
-  <div class="wrap">
-    <p class="label">Lo que ya funciona</p>
-    <h2>Antes de venderlo, lo construí para mi propio negocio.</h2>
-    <p class="sub">Estos sistemas trabajan hoy en Oráculo Analytics. Son el mismo tipo de herramientas que construyo para usted.</p>
-    <ul class="ia-proof">
-      <li><span class="st">Funcionando</span><b>Asistente de IA en este sitio</b>“Pregúntele a Oráculo” responde dudas sobre servicios y precios con la información del negocio, a cualquier hora. Pruébelo abajo a la derecha.</li>
-      <li><span class="st">Funcionando</span><b>Reporte que se escribe solo</b>Cuando alguien hace el autodiagnóstico, la IA redacta su reporte personalizado, le llega por correo en minutos y a mí me avisa por WhatsApp.</li>
-      <li><span class="st">Funcionando</span><b>Seguimiento automático</b>Cada contacto queda en una base y recibe un mensaje de seguimiento a los 3 y 7 días, sin que yo tenga que acordarme.</li>
-      <li><span class="st">Funcionando</span><b>Redes que se publican solas</b>Apruebo el calendario del mes en una hoja de cálculo y las publicaciones salen solas a Facebook e Instagram, con imagen y texto.</li>
-      <li><span class="st">Funcionando</span><b>Centro de control de proyectos</b>Software propio con la ruta de cada cliente, pendientes, aprobaciones y alertas de lo que se atrasa.</li>
-      <li><span class="st p">Piloto en curso</span><b>Recibos que se generan solos</b>Para una oficina: los datos de clientes en una hoja de Drive y los recibos generados y enviados desde su sistema de facturación.</li>
-    </ul>
-    <div class="ia-flow"><small>Así se ve un flujo por dentro · el reporte del autodiagnóstico</small><ol><li>Alguien llena el formulario en el sitio</li><li>Los datos se guardan en una hoja de cálculo</li><li>La IA redacta el reporte según su giro y respuestas</li><li>El reporte llega a su correo en minutos</li><li>Me llega un aviso por WhatsApp para darle seguimiento</li></ol></div>
-  </div>
-</section>
-
-<section class="section" id="como-funciona">
-  <div class="wrap">
-    <p class="label">Cómo trabajamos</p>
-    <h2>Empezamos por una sola tarea.</h2>
-    <ol class="lp-steps">
-      <li><b>1. Revisión gratis</b>20 minutos para ubicar la tarea repetida que más horas le quita.</li>
-      <li><b>2. Mapa del proceso</b>Vemos cómo se hace hoy, paso por paso, con sus archivos y herramientas reales.</li>
-      <li><b>3. Piloto con precio cerrado</b>Automatizo esa tarea primero. Usted la prueba con su trabajo de todos los días.</li>
-      <li><b>4. Crecer por partes</b>Si funciona, seguimos con la siguiente. Con acompañamiento mensual si lo necesita.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="section" id="seguridad">
-  <div class="wrap">
-    <p class="label">Con los pies en la tierra</p>
-    <h2>Inteligencia artificial, con reglas claras.</h2>
-    <ul class="lp-why">
-      <li><b>Usted aprueba lo importante.</b> Lo que sale a nombre de su negocio puede pasar antes por sus manos.</li>
-      <li><b>No inventa respuestas.</b> El agente trabaja con su información y, si no sabe algo, le pasa la conversación a una persona.</li>
-      <li><b>Sus datos se quedan con usted.</b> Todo vive en sus cuentas y la información de sus clientes no se comparte.</li>
-      <li><b>Se mide en horas y pesos.</b> Antes y después del piloto medimos cuánto tiempo le ahorra cada tarea.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="preguntas">
-  <div class="wrap">
-    <p class="label">Preguntas</p>
-    <h2>Lo que suelen preguntarme.</h2>
-    <div class="faq">
-      <details><summary>¿Necesito saber de tecnología?</summary><p>No. Usted me explica cómo hace la tarea hoy y yo me encargo de la parte técnica. Al final le enseño a usarlo con sus palabras, no con las mías.</p></details>
-      <details><summary>¿Qué pasa si el agente se equivoca?</summary><p>Por eso empezamos con un piloto y con reglas: el agente responde solo con su información, las acciones importantes pasan por su aprobación y, si algo no está claro, le pasa la conversación a usted. Lo ajustamos con los casos reales de las primeras semanas.</p></details>
-      <details><summary>¿Cuánto cuesta?</summary><p>La automatización de procesos empieza desde $8,000 MXN por dos flujos. Los agentes de IA y el software a la medida dependen de lo que haga cada uno: después de la revisión gratis le doy un precio cerrado por el piloto, antes de empezar. Algunas herramientas de terceros, como el uso de IA o de plataformas de automatización, tienen un costo mensual que le explico desde el inicio.</p></details>
-      <details><summary>¿Con qué herramientas trabaja?</summary><p>Con las que usted ya usa siempre que se pueda: Google Drive y Sheets, Gmail, WhatsApp Business, Facebook e Instagram, su sistema de facturación o su punto de venta. Para conectarlas uso plataformas de automatización y modelos de inteligencia artificial de primer nivel.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="lp-end" id="contacto">
-  <div class="wrap">
-    <h2>¿Qué tarea le gustaría no volver a hacer a mano?</h2>
-    <p class="sub">Cuéntemela por WhatsApp y le digo si se puede automatizar y por dónde empezaríamos. Le respondo en menos de 24 horas.</p>
-    <div class="btns"><a class="btn btn-gold" href="https://wa.me/523320267301?text=Hola%20Eleazar%2C%20vi%20la%20p%C3%A1gina%20de%20agentes%20de%20IA%20y%20quiero%20automatizar%20una%20tarea%20de%20mi%20negocio." target="_blank" rel="noopener">Escribir por WhatsApp <span class="arrow" aria-hidden="true">→</span></a><a class="btn-link" href="/">Conocer todos los servicios</a></div>
-  </div>
-</section>
+<section class="section" id="que-construyo"><div class="wrap"><p class="label">Qué construyo</p><h2>Cuatro formas de quitarle horas de encima.</h2><div class="ia-grid g4"><div class="ia-card mini"><span class="k">Para sus clientes</span><h3>Agentes que atienden</h3><p>WhatsApp y su sitio, a cualquier hora, en español e inglés.</p></div><div class="ia-card mini"><span class="k">Para su equipo</span><h3>Agentes internos</h3><p>Resumen, orden y borradores con sus correos y archivos.</p></div><div class="ia-card mini"><span class="k">Entre sus herramientas</span><h3>Automatización</h3><p>Recibos, avisos y reportes que se envían solos.</p></div><div class="ia-card mini"><span class="k">A su medida</span><h3>Software</h3><p>Paneles, cotizadores y portales para sus clientes.</p></div></div></div></section>
+<section class="section" id="ejemplos"><div class="wrap"><p class="label">Lo que ya funciona</p><h2>Probado primero en mi propio negocio.</h2><ul class="ia-proof min"><li><span class="st">Funcionando</span><b>Asistente de IA en este sitio</b>Responde dudas a cualquier hora. Pruébelo abajo a la derecha.</li><li><span class="st">Funcionando</span><b>Reporte que se escribe solo</b>La IA lo redacta y le llega por correo en minutos.</li><li><span class="st">Funcionando</span><b>Seguimiento automático</b>Mensaje a los 3 y 7 días, sin acordarme.</li><li><span class="st">Funcionando</span><b>Redes que se publican solas</b>Apruebo el mes y salen solas a Facebook e Instagram.</li><li><span class="st">Funcionando</span><b>Centro de control</b>Software propio con pendientes y alertas.</li><li><span class="st p">Piloto en curso</span><b>Recibos que se generan solos</b>Para una oficina, desde una hoja de Drive.</li></ul></div></section>
+<section class="section" id="portafolio"><div class="wrap"><p class="label">Portafolio</p><h2>Contenido que acompaña a la automatización.</h2><div class="lp-pf"><a href="/portafolio/#marketing-digital" aria-label="Ver el portafolio"><img src="/portafolio/assets/marketing-digital/posts/post-1.jpg" alt="" loading="lazy" decoding="async"></a><a href="/portafolio/#marketing-digital" aria-label="Ver el portafolio"><img src="/portafolio/assets/marketing-digital/posts/post-2.jpg" alt="" loading="lazy" decoding="async"></a><a href="/portafolio/#marketing-digital" aria-label="Ver el portafolio"><img src="/portafolio/assets/marketing-digital/posts/post-3.jpg" alt="" loading="lazy" decoding="async"></a></div><p class="lp-pf-note">Ejemplos de concepto con material de stock, no trabajos entregados a clientes.</p><div class="btns" style="margin-top:26px"><a class="btn btn-gold" href="/portafolio/#marketing-digital">Ver el portafolio <span class="arrow" aria-hidden="true">→</span></a></div></div></section>
+<section class="section" id="como-funciona"><div class="wrap"><p class="label">Cómo trabajamos</p><h2>Empezamos por una sola tarea.</h2><ol class="lp-steps"><li><b>1. Revisión gratis</b>20 minutos para ubicar la tarea que más horas le quita.</li><li><b>2. Mapa del proceso</b>Vemos cómo se hace hoy, paso por paso.</li><li><b>3. Piloto con precio cerrado</b>Automatizo esa tarea primero.</li><li><b>4. Crecer por partes</b>Si funciona, seguimos con la siguiente.</li></ol></div></section>
+<section class="section" id="seguridad"><div class="wrap"><p class="label">Con los pies en la tierra</p><h2>IA con reglas claras.</h2><ul class="lp-why"><li><b>Usted aprueba lo importante.</b> Antes de que algo salga a nombre de su negocio.</li><li><b>No inventa respuestas.</b> Si no sabe, le pasa la conversación a una persona.</li><li><b>Sus datos se quedan con usted.</b> Todo vive en sus cuentas.</li><li><b>Se mide en horas y pesos.</b> Antes y después del piloto.</li></ul></div></section>
+<section class="section" id="preguntas"><div class="wrap"><p class="label">Preguntas</p><h2>Lo que suelen preguntarme.</h2><div class="faq"><details><summary>¿Necesito saber de tecnología?</summary><p>No. Usted me explica cómo hace la tarea hoy y yo me encargo de lo técnico.</p></details><details><summary>¿Cuánto cuesta?</summary><p>Automatización desde $8,000 MXN por dos flujos. Agentes y software, con precio cerrado después de la revisión gratis. Algunas herramientas de terceros tienen un costo mensual que le explico desde el inicio.</p></details><details><summary>¿Qué pasa si el agente se equivoca?</summary><p>Empezamos con un piloto y reglas: responde solo con su información y las acciones importantes pasan por usted.</p></details></div></div></section>
+<section class="lp-end" id="contacto"><div class="wrap"><h2>¿Qué tarea le gustaría no volver a hacer a mano?</h2><p class="sub">Cuéntemela por WhatsApp. Le respondo en menos de 24 horas.</p><div class="btns"><a class="btn btn-gold" href="https://wa.me/523320267301?text=Hola%20Eleazar%2C%20vi%20la%20p%C3%A1gina%20de%20agentes%20de%20IA%20y%20quiero%20automatizar%20una%20tarea%20de%20mi%20negocio." target="_blank" rel="noopener">Escribir por WhatsApp <span class="arrow" aria-hidden="true">→</span></a><a class="btn-link" href="/">Conocer todos los servicios</a></div></div></section>
 </main>
 
 <footer class="pro">
